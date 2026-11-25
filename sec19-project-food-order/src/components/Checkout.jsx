@@ -16,12 +16,24 @@ export default function Checkout() {
     0,
   );
 
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    const fd = new FormData(event.target);
+    const customerData = Object.fromEntries(fd.entries());
+    const fullName = fd.get("full-name");
+    const email = fd.get("email");
+    const street = fd.get("street");
+    const postalCode = fd.get("postal-code");
+    const city = fd.get("city");
+  }
+
   return (
     <Modal
       open={progress === "checkout"}
       onClose={hideCheckout}
     >
-      <form action="">
+      <form onSubmit={handleSubmit}>
         <h2>Checkout</h2>
         <p>Total Amount: {currencyFormatter.format(cartTotal)}</p>
 
