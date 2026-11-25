@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useActionState, useContext } from "react";
 
 import useHttp from "../hooks/useHttp";
 import CartContext from "../store/CartContext";
@@ -22,7 +22,7 @@ export default function Checkout() {
 
   const {
     data,
-    isLoading: isSending,
+    // isLoading: isSending,
     error,
     sendRequest,
     clearData,
@@ -56,7 +56,7 @@ export default function Checkout() {
   // }
 
   // form action은 리액트 19 이후부터 사용 가능
-  async function checkoutAction(fd) {
+  async function checkoutAction(prevState, fd) {
     const customerData = Object.fromEntries(fd.entries());
 
     await sendRequest(
@@ -68,6 +68,11 @@ export default function Checkout() {
       }),
     );
   }
+
+  const [formState, formAction, isSending] = useActionState(
+    checkoutAction,
+    null,
+  );
 
   let actions = (
     // form안에 button은 type을 지정하지 않으면 submit 하기때문에 type="button"을 지정한다.
@@ -112,7 +117,7 @@ export default function Checkout() {
       onClose={hideCheckout}
     >
       {/* <form onSubmit={handleSubmit}> */}
-      <form action={checkoutAction}>
+      <form action={formAction}>
         <h2>Checkout</h2>
         <p>Total Amount: {currencyFormatter.format(cartTotal)}</p>
 
