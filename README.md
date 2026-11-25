@@ -126,5 +126,6 @@ npm run dev
 - [HTTP 요청을 활용한 PlacePicker](./sec15-http/README.md)
 - [React 폼 처리](./sec17-react-form/README.md)
 - [React 19 폼 Action 의견 게시판](./sec18-react-form-action/README.md)
+- [미니 프로젝트: 음식 주문 앱](./sec19-project-food-order/README.md)
 
 일부 상세 문서에는 개별 저장소 기준 경로가 포함되어 있습니다. 이 통합 저장소에서 실행할 때는 위의 섹션별 폴더 경로를 기준으로 진행합니다.
