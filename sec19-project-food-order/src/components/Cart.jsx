@@ -8,7 +8,7 @@ import Modal from "./UI/Modal";
 
 export default function Cart() {
   const { items, addItem, removeItem } = useContext(CartContext);
-  const { progress, hideCart, hideCheckout } = useContext(UserProgressContext);
+  const { progress, hideCart, showCheckout } = useContext(UserProgressContext);
 
   const cartTotal = items.reduce(
     (totalPrice, item) => totalPrice + item.quantity * item.price,
@@ -19,6 +19,7 @@ export default function Cart() {
     <Modal
       className="cart"
       open={progress === "cart"}
+      onClose={progress === "cart" ? hideCart : null}
     >
       <h2>Your Cart</h2>
       <ul>
@@ -41,7 +42,9 @@ export default function Cart() {
         >
           Close
         </Button>
-        <Button onClick={hideCheckout}>Go to Checkout</Button>
+        {items.length > 0 ? (
+          <Button onClick={showCheckout}>Go to Checkout</Button>
+        ) : null}
       </p>
     </Modal>
   );
