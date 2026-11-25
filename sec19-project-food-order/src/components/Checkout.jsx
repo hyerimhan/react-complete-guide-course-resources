@@ -21,11 +21,17 @@ export default function Checkout() {
 
     const fd = new FormData(event.target);
     const customerData = Object.fromEntries(fd.entries());
-    const fullName = fd.get("full-name");
-    const email = fd.get("email");
-    const street = fd.get("street");
-    const postalCode = fd.get("postal-code");
-    const city = fd.get("city");
+
+    fetch("http://localhost:3000/orders", {
+      method: "POST",
+      headers: { "Content-type": "application/json" },
+      body: JSON.stringify({
+        order: {
+          items,
+          customer: customerData,
+        },
+      }),
+    });
   }
 
   return (
@@ -40,7 +46,7 @@ export default function Checkout() {
         <Input
           label="Full Name"
           type="text"
-          id="full-name"
+          id="name"
         />
         <Input
           label="E-Mail Address"
