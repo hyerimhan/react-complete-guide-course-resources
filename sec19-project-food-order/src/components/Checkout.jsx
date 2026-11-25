@@ -39,13 +39,27 @@ export default function Checkout() {
     clearData();
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault();
+  // async function handleSubmit(event) {
+  //   event.preventDefault();
 
-    const fd = new FormData(event.target);
+  //   const fd = new FormData(event.target);
+  //   const customerData = Object.fromEntries(fd.entries());
+
+  //   sendRequest(
+  //     JSON.stringify({
+  //       order: {
+  //         items,
+  //         customer: customerData,
+  //       },
+  //     }),
+  //   );
+  // }
+
+  // form action은 리액트 19 이후부터 사용 가능
+  async function checkoutAction(fd) {
     const customerData = Object.fromEntries(fd.entries());
 
-    sendRequest(
+    await sendRequest(
       JSON.stringify({
         order: {
           items,
@@ -97,7 +111,8 @@ export default function Checkout() {
       open={progress === "checkout"}
       onClose={hideCheckout}
     >
-      <form onSubmit={handleSubmit}>
+      {/* <form onSubmit={handleSubmit}> */}
+      <form action={checkoutAction}>
         <h2>Checkout</h2>
         <p>Total Amount: {currencyFormatter.format(cartTotal)}</p>
 
