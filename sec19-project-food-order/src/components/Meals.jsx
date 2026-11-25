@@ -1,27 +1,32 @@
-import { useEffect, useState } from "react";
+import useHttp from "../hooks/useHttp";
+import Error from "./Error";
 import MealItem from "./MealItem";
 
+const requestConfig = {};
+
 export default function Meals() {
-  const [loadedMeals, setLoadedMeals] = useState([]);
+  const {
+    data: loadedMeals,
+    isLoading,
+    error,
+  } = useHttp("http://localhost:3000/meals", requestConfig, []);
 
-  useEffect(() => {
-    try {
-      async function fetchMeals() {
-        const response = await fetch("http://localhost:3000/meals");
+  if (isLoading) {
+    return <p className="center">Fetching meals...</p>;
+  }
 
-        if (!response.ok) {
-          return;
-        }
+  if (error) {
+    return (
+      <Error
+        title="Failed to fetch meals"
+        message={error}
+      />
+    );
+  }
 
-        const meals = await response.json();
-        setLoadedMeals(meals);
-      }
-
-      fetchMeals();
-    } catch (error) {
-      console.log(error);
-    }
-  }, []);
+  // if (!data) {
+  //   return <p>No meals found.</p>;
+  // }
 
   return (
     <ul id="meals">
