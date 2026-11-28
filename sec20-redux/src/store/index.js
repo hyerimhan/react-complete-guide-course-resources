@@ -1,11 +1,10 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { createStore } from "redux";
+import { configureStore, createSlice } from "@reduxjs/toolkit";
 
 const initialState = { counter: 0, showCounter: true };
 
 // Redux toolkit의 createSlice은 기존 상태를 바꿀 수 없기 때문에 state.counter 사용 가능.
 // Redux toolkit은 내부적으로 immer라는 다른 패키지를 사용하는데 state.counter 이런 코드를 감지하고 자동으로 원래 있는 상태를 복제함.
-createSlice({
+const counterSlice = createSlice({
   name: "counter",
   initialState,
   reducers: {
@@ -24,38 +23,45 @@ createSlice({
   },
 });
 
-const counterReducer = (state = initialState, action) => {
-  if (action.type === "increment") {
-    return {
-      counter: state.counter + 1,
-      showCounter: state.showCounter,
-    };
-  }
+// Redux toolkit의 복수의 slice를 관리할 때는 configureStore를 사용한다.
+// 하지만 지금은 한 개의 slice만 관리하기 때문에 createStore 사용도 가능하고, configureStore에 reducer: counterSlice.reducer로 관리할 수 있다.
+const store = configureStore({
+  // reducer: { counter: counterSlice.reducer },
+  reducer: counterSlice.reducer,
+});
 
-  if (action.type === "increase") {
-    return {
-      counter: state.counter + action.amount,
-      showCounter: state.showCounter,
-    };
-  }
+// const counterReducer = (state = initialState, action) => {
+//   if (action.type === "increment") {
+//     return {
+//       counter: state.counter + 1,
+//       showCounter: state.showCounter,
+//     };
+//   }
 
-  if (action.type === "decrement") {
-    return {
-      counter: state.counter - 1,
-      showCounter: state.showCounter,
-    };
-  }
+//   if (action.type === "increase") {
+//     return {
+//       counter: state.counter + action.amount,
+//       showCounter: state.showCounter,
+//     };
+//   }
 
-  if (action.type === "toggle") {
-    return {
-      counter: state.counter,
-      showCounter: !state.showCounter,
-    };
-  }
+//   if (action.type === "decrement") {
+//     return {
+//       counter: state.counter - 1,
+//       showCounter: state.showCounter,
+//     };
+//   }
 
-  return state;
-};
+//   if (action.type === "toggle") {
+//     return {
+//       counter: state.counter,
+//       showCounter: !state.showCounter,
+//     };
+//   }
 
-const store = createStore(counterReducer);
+//   return state;
+// };
+
+// const store = createStore(counterReducer);
 
 export default store;
