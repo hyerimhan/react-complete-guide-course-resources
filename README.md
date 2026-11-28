@@ -21,6 +21,7 @@ React Complete Guide 강의 내용을 실습하며 React의 핵심 개념을 익
 | [sec17-react-form](./sec17-react-form/)                                                        | 로그인·회원가입 폼 예제                        | 입력값 관리, 유효성 검사, `FormData`, 커스텀 Hook               |
 | [sec18-react-form-action](./sec18-react-form-action/)                                          | 의견 등록과 찬성·반대 투표                     | `useActionState`, `useFormStatus`, `useOptimistic`              |
 | [sec19-project-food-order](./sec19-project-food-order/)                                        | 음식 메뉴 조회 및 주문 API 예제                | HTTP 데이터 조회, 컴포넌트 구성, Express API                    |
+| [sec20-redux](./sec20-redux/)                                                                  | 리덕스 기초                                    | Redux tookit, dispatch, state & action, Slice                   |
 
 ## 기술 스택
 
@@ -127,5 +128,6 @@ npm run dev
 - [React 폼 처리](./sec17-react-form/README.md)
 - [React 19 폼 Action 의견 게시판](./sec18-react-form-action/README.md)
 - [미니 프로젝트: 음식 주문 앱](./sec19-project-food-order/README.md)
+- [리덕스 기초](./sec20-redux/README.md)
 
 일부 상세 문서에는 개별 저장소 기준 경로가 포함되어 있습니다. 이 통합 저장소에서 실행할 때는 위의 섹션별 폴더 경로를 기준으로 진행합니다.
