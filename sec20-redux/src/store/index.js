@@ -1,6 +1,28 @@
+import { createSlice } from "@reduxjs/toolkit";
 import { createStore } from "redux";
 
 const initialState = { counter: 0, showCounter: true };
+
+// Redux toolkit의 createSlice은 기존 상태를 바꿀 수 없기 때문에 state.counter 사용 가능.
+// Redux toolkit은 내부적으로 immer라는 다른 패키지를 사용하는데 state.counter 이런 코드를 감지하고 자동으로 원래 있는 상태를 복제함.
+createSlice({
+  name: "counter",
+  initialState,
+  reducers: {
+    increment(state) {
+      state.counter++;
+    },
+    decrement(state) {
+      state.counter--;
+    },
+    increase(state, action) {
+      state.counter = state.counter + action.amount;
+    },
+    toggleCounter(state) {
+      state.showCounter = !state.showCounter;
+    },
+  },
+});
 
 const counterReducer = (state = initialState, action) => {
   if (action.type === "increment") {
