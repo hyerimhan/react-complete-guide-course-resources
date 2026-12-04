@@ -1,14 +1,17 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
+import { action as manipulateEventAction } from './components/EventForm';
 import EditEventPage from './Pages/EditEvent';
 import ErrorPage from './Pages/Error';
 import EventDetailPage, {
+  action as deleteEventAction,
   loader as eventDetailLoader,
 } from './Pages/EventDetail';
 import EventsPage, { loader as eventsLoader } from './Pages/Events';
 import EventsRootLayout from './Pages/EventsRoot';
 import HomePage from './Pages/Home';
 import NewEventPage from './Pages/NewEvent';
+import NewsletterPage, { action as newletterAction } from './Pages/Newsletter';
 import RootLayout from './Pages/Root';
 
 const router = createBrowserRouter([
@@ -36,12 +39,26 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <EventDetailPage />,
+                action: deleteEventAction,
               },
-              { path: 'edit', element: <EditEventPage /> },
+              {
+                path: 'edit',
+                element: <EditEventPage />,
+                action: manipulateEventAction,
+              },
             ],
           },
-          { path: 'new', element: <NewEventPage /> },
+          {
+            path: 'new',
+            element: <NewEventPage />,
+            action: manipulateEventAction,
+          },
         ],
+      },
+      {
+        path: 'newsletter',
+        element: <NewsletterPage />,
+        action: newletterAction,
       },
     ],
   },
