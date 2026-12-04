@@ -2,7 +2,9 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 import EditEventPage from './Pages/EditEvent';
 import ErrorPage from './Pages/Error';
-import EventDetailPage from './Pages/EventDetail';
+import EventDetailPage, {
+  loader as eventDetailLoader,
+} from './Pages/EventDetail';
 import EventsPage, { loader as eventsLoader } from './Pages/Events';
 import EventsRootLayout from './Pages/EventsRoot';
 import HomePage from './Pages/Home';
@@ -26,7 +28,11 @@ const router = createBrowserRouter([
             // loader 함수는 element가 렌더링되기 직전에 실행된다.
             loader: eventsLoader,
           },
-          { path: ':eventId', element: <EventDetailPage /> },
+          {
+            path: ':eventId',
+            element: <EventDetailPage />,
+            loader: eventDetailLoader,
+          },
           { path: 'new', element: <NewEventPage /> },
           { path: ':eventId/edit', element: <EditEventPage /> },
         ],

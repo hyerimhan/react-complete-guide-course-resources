@@ -22,7 +22,7 @@ export async function loader() {
     // throw new Response(JSON.stringify({ message: 'Could not fetch events.' }), {
     //   status: 500,
     // });
-    return data(
+    throw data(
       { message: 'Could not fetch events.' },
       {
         status: 500,
