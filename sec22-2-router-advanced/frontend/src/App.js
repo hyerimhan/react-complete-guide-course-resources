@@ -3,7 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import EditEventPage from './Pages/EditEvent';
 import ErrorPage from './Pages/Error';
 import EventDetailPage from './Pages/EventDetail';
-import EventsPage from './Pages/Events';
+import EventsPage, { loader as eventsLoader } from './Pages/Events';
 import EventsRootLayout from './Pages/EventsRoot';
 import HomePage from './Pages/Home';
 import NewEventPage from './Pages/NewEvent';
@@ -24,16 +24,7 @@ const router = createBrowserRouter([
             index: true,
             element: <EventsPage />,
             // loader 함수는 element가 렌더링되기 직전에 실행된다.
-            loader: async () => {
-              const response = await fetch('http://localhost:8080/events');
-
-              if (!response.ok) {
-                // ...
-              } else {
-                const resData = await response.json();
-                return resData.events;
-              }
-            },
+            loader: eventsLoader,
           },
           { path: ':eventId', element: <EventDetailPage /> },
           { path: 'new', element: <NewEventPage /> },
