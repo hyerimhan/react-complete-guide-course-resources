@@ -8,7 +8,7 @@ import EventDetailPage, {
 import EventsPage, { loader as eventsLoader } from './Pages/Events';
 import EventsRootLayout from './Pages/EventsRoot';
 import HomePage from './Pages/Home';
-import NewEventPage from './Pages/NewEvent';
+import NewEventPage, { action as newEventAction } from './Pages/NewEvent';
 import RootLayout from './Pages/Root';
 
 const router = createBrowserRouter([
@@ -40,7 +40,7 @@ const router = createBrowserRouter([
               { path: 'edit', element: <EditEventPage /> },
             ],
           },
-          { path: 'new', element: <NewEventPage /> },
+          { path: 'new', element: <NewEventPage />, action: newEventAction },
         ],
       },
     ],

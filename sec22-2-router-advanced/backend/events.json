@@ -1,11 +1,1 @@
-{
-  "events": [
-    {
-      "id": "e1",
-      "title": "A dummy event",
-      "date": "2023-02-22",
-      "image": "https://blog.hubspot.de/hubfs/Germany/Blog_images/Optimize_Marketing%20Events%20DACH%202021.jpg",
-      "description": "Join this amazing event and connect with fellow developers."
-    }
-  ]
-}
+{"events":[{"title":"aaa","image":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa8G0Ie6BzQqcmsdsfstGs7UsjIXofHqgk4QNCtSNZ-A&s=10","date":"2026-12-05","description":"zz","id":"87c8630e-0d9c-4d11-8252-189284f5ea67"},{"title":"zz","image":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSC2kXMrjXUfNtILpONOqO7XOrb5USKUvPsySoc7Bm4A&s=10","date":"2026-12-05","description":"zzz","id":"bda798fd-a007-454b-8740-5302da13813e"},{"title":"dd","image":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzArEv7pAlqkFjGZ5LF0KSLgBowFs6HpfZqnBUpgl08A&s=10","date":"2026-12-05","description":"zz","id":"6cff07c5-b7db-4dcf-8a3e-ef4d44abbba6"},{"title":"dd","image":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtHAZaq2wgc2Uu510u6FZcY9-hBmN7NiWtr3L-NZZTFg&s=10","date":"2026-12-05","description":"dd","id":"53059d9a-8448-4938-9a43-f349cf5b33fd"},{"id":"e1","title":"A dummy event","date":"2023-02-22","image":"https://blog.hubspot.de/hubfs/Germany/Blog_images/Optimize_Marketing%20Events%20DACH%202021.jpg","description":"Join this amazing event and connect with fellow developers."}]}
