@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import EditEventPage from './Pages/EditEvent';
 import ErrorPage from './Pages/Error';
 import EventDetailPage, {
+  action as deleteEventAction,
   loader as eventDetailLoader,
 } from './Pages/EventDetail';
 import EventsPage, { loader as eventsLoader } from './Pages/Events';
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <EventDetailPage />,
+                action: deleteEventAction,
               },
               { path: 'edit', element: <EditEventPage /> },
             ],
