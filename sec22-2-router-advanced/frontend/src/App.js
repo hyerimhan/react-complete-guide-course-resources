@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
+import { action as manipulateEventAction } from './components/EventForm';
 import EditEventPage from './Pages/EditEvent';
 import ErrorPage from './Pages/Error';
 import EventDetailPage, {
@@ -10,8 +11,8 @@ import EventsPage, { loader as eventsLoader } from './Pages/Events';
 import EventsRootLayout from './Pages/EventsRoot';
 import HomePage from './Pages/Home';
 import NewEventPage from './Pages/NewEvent';
+import NewsletterPage, { action as newletterAction } from './Pages/Newsletter';
 import RootLayout from './Pages/Root';
-import { action as manipulateEventAction } from './components/EventForm';
 
 const router = createBrowserRouter([
   {
@@ -53,6 +54,11 @@ const router = createBrowserRouter([
             action: manipulateEventAction,
           },
         ],
+      },
+      {
+        path: 'newsletter',
+        element: <NewsletterPage />,
+        action: newletterAction,
       },
     ],
   },
